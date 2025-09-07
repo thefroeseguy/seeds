@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Student;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rules\Enum;
 
@@ -27,7 +28,7 @@ class StudentRequest extends FormRequest
             'phone'  => 'string|min:10|max:10|unique:students,phone',
             'email'  => 'string|email|max:255|unique:students,email',
             'bio'    => 'string|min:10|max:10000',
-            'bucket' => 'required|in:community,crowd,curious,convinced,committed,commissioned,unknown',
+            'bucket' => 'required|in:' . implode(',', Student::BUCKETS),
         ];
     }
 }

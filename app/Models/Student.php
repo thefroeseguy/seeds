@@ -2,15 +2,27 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Student extends Model
 {
+    use HasFactory;
     protected $fillable = [
         'name',
         'phone',
         'email',
         'bio',
         'bucket'
+    ];
+
+    public const BUCKETS = [
+        'community',
+        'crowd',
+        'curious',
+        'convinced',
+        'committed',
+        'commissioned',
+        'unknown',
     ];
 }
