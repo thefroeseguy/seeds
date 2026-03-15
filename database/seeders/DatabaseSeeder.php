@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Church;
+use App\Models\PrayerRequest;
 use App\Models\SmallGroup;
 use App\Models\User;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
@@ -52,18 +53,34 @@ class DatabaseSeeder extends Seeder
                     'gender' => strtolower($gender),
                 ]);
 
-                User::factory(2)->create([
+                $leaders = User::factory(2)->create([
                     'role' => 'leader',
                     'church_id' => $church->id,
                     'small_group_id' => $group->id,
                     'bucket' => 'committed',
                 ]);
 
-                User::factory(8)->create([
+                foreach ($leaders as $leader) {
+                    PrayerRequest::factory(rand(1, 2))->create([
+                        'user_id' => $leader->id,
+                        'small_group_id' => $leader->small_group_id,
+                        'church_id' => $leader->church_id,
+                    ]);
+                }
+
+                $students = User::factory(8)->create([
                     'role' => 'student',
                     'church_id' => $church->id,
                     'small_group_id' => $group->id,
                 ]);
+
+                foreach ($students as $student) {
+                    PrayerRequest::factory(rand(1, 3))->create([
+                        'user_id' => $student->id,
+                        'small_group_id' => $student->small_group_id,
+                        'church_id' => $student->church_id,
+                    ]);
+                }
             }
         }
     }
