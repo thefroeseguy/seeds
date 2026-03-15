@@ -1,4 +1,9 @@
 import { AppPageProps } from '@/types/index';
+import route from 'ziggy-js'
+
+declare global {
+    var route: route
+}
 
 // Extend ImportMeta interface for Vite...
 declare module 'vite/client' {
